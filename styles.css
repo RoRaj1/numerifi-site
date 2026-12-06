@@ -607,7 +607,7 @@ select:focus-visible {
 }
 
 /* ---- Career Paths page ---- */
-.career-intro { max-width: 68ch; font-size: 1.05rem; }
+.career-intro { max-width: 68ch; font-size: 1.05rem; margin-bottom: 36px; }
 
 .career-row + .career-row { margin-top: 48px; }
 
