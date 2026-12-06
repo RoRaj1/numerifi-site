@@ -115,7 +115,11 @@ section { padding: 88px 0; }
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
 }
 
+.btn:hover { transform: scale(1.05); }
 .btn:active { transform: translateY(1px); }
+
+/* Top-right header CTA stays fixed size on hover */
+.nav-cta .btn:hover { transform: none; }
 
 .btn-primary {
   background: var(--teal-500);
