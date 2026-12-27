@@ -450,32 +450,6 @@ select:focus-visible {
   .feature-grid, .feature-grid.is-split { grid-template-columns: 1fr; }
 }
 
-/* ---- Trust / sponsor ---- */
-.trust {
-  background: var(--white);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.trust-row {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  flex-wrap: wrap;
-}
-
-.sponsor-slot {
-  border: 1px dashed var(--line-dark);
-  border-color: #CBD5E1;
-  border-radius: var(--radius-md);
-  padding: 20px 28px;
-  color: var(--ink-300);
-  font-size: 0.92rem;
-  font-weight: 600;
-  min-width: 220px;
-  text-align: center;
-}
-
 /* ---- Generic cards (Courses page) ---- */
 .card-grid {
   display: grid;
