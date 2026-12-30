@@ -35,50 +35,6 @@ function getNextIncompleteModule() {
   return null;
 }
 
-function sumCourseScores() {
-  var progress = getCourseProgress();
-  var score = 0, total = 0;
-  for (var i = 1; i <= COURSE_MODULE_COUNT; i++) {
-    if (progress[i]) {
-      score += progress[i].score || 0;
-      total += progress[i].total || 0;
-    }
-  }
-  return { score: score, total: total };
-}
-
-// Fill these in once a completion-tracking Google Form exists, so finishing
-// Module 6 can log a name/email/score row for reporting (per-student progress
-// itself always stays local — this is a separate, optional, best-effort ping):
-//   1. Create a Form with short-answer "Name", "Email", and "Score" fields.
-//   2. Open the live form's 3-dot menu -> "Get pre-filled link", fill in sample
-//      answers, click "Get link", and copy the resulting URL.
-//   3. Set actionUrl below to that URL with "/viewform" replaced by "/formResponse".
-//   4. Each "entry.123456789" in that URL names a field — copy the right one
-//      into the matching key under entries.
-var GOOGLE_FORM_CONFIG = {
-  actionUrl: '', // e.g. 'https://docs.google.com/forms/d/e/FORM_ID/formResponse'
-  entries: {
-    name: '',  // e.g. 'entry.111111111'
-    email: '', // e.g. 'entry.222222222'
-    score: ''  // e.g. 'entry.333333333'
-  }
-};
-
-function submitCompletionForm(name, email, score, total) {
-  if (!GOOGLE_FORM_CONFIG.actionUrl || !GOOGLE_FORM_CONFIG.entries.name) return;
-
-  var formData = new FormData();
-  formData.append(GOOGLE_FORM_CONFIG.entries.name, name || '');
-  formData.append(GOOGLE_FORM_CONFIG.entries.email, email || '');
-  formData.append(GOOGLE_FORM_CONFIG.entries.score, score + '/' + total);
-
-  fetch(GOOGLE_FORM_CONFIG.actionUrl, { method: 'POST', mode: 'no-cors', body: formData })
-    .catch(function () {
-      // Best-effort — a blocked/opaque response shouldn't affect the student's local completion.
-    });
-}
-
 document.addEventListener('DOMContentLoaded', function () {
   // Mobile nav toggle
   var navToggle = document.querySelector('.nav-toggle');
@@ -194,8 +150,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Module 6 — finishing the course also offers an optional, separate ping to a
-  // Google Form for completion reporting (see GOOGLE_FORM_CONFIG above).
+  // Module 6 — finishing the course marks it complete in this browser and shows
+  // the link to the final assessment, a Google Form that records completions.
   var finishForm = document.querySelector('[data-finish-course]');
   if (finishForm) {
     finishForm.addEventListener('submit', function (e) {
@@ -203,16 +159,6 @@ document.addEventListener('DOMContentLoaded', function () {
       var score = quizCard ? parseInt(quizCard.dataset.score || '0', 10) : 0;
       var total = quizCard ? parseInt(quizCard.dataset.total || '0', 10) : 0;
       markModuleComplete(COURSE_MODULE_COUNT, score, total);
-
-      var nameField = finishForm.querySelector('[name="student-name"]');
-      var emailField = finishForm.querySelector('[name="student-email"]');
-      var totals = sumCourseScores();
-      submitCompletionForm(
-        nameField ? nameField.value.trim() : '',
-        emailField ? emailField.value.trim() : '',
-        totals.score,
-        totals.total
-      );
 
       finishForm.hidden = true;
       var badge = document.querySelector('[data-finish-badge]');

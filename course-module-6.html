@@ -148,24 +148,18 @@
   <div class="container">
     <div class="finish-card form-card" id="finish-course-card">
       <h2>Finish the Course</h2>
-      <p>You've made it through all six modules. Your progress is already saved in this browser — the fields below are optional and only help Numerifi report how many students have completed the course.</p>
+      <p>You've made it through all six modules. Mark the course complete to save it in this browser, then take the final assessment.</p>
       <form data-finish-course>
-        <div class="field">
-          <label for="student-name">Name (optional)</label>
-          <input type="text" id="student-name" name="student-name" autocomplete="name">
-        </div>
-        <div class="field">
-          <label for="student-email">Email (optional)</label>
-          <input type="email" id="student-email" name="student-email" autocomplete="email">
-        </div>
         <button type="submit" class="btn btn-primary">Finish the Course</button>
       </form>
-      <p class="form-note">This only submits a name/email/score if you fill them in — the "Course Complete" badge below appears either way.</p>
     </div>
     <div class="finish-card" data-finish-badge hidden style="margin-top:20px;">
       <span class="finish-badge">&#10003; Course Complete</span>
-      <p>Nice work — that's the foundation every Workshop builds on.</p>
-      <a href="workshops.html" class="btn btn-primary">See Workshops</a>
+      <p>Nice work — that's the foundation every Workshop builds on. One last step: take the 25-question assessment so we can record that you finished.</p>
+      <div class="hero-actions">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdDNdoWHjwzBZ_fh_LfSr6-QwzkydUUZPao2xcCSNcD408pJQ/viewform" class="btn btn-primary" target="_blank" rel="noopener">Take the Assessment</a>
+        <a href="workshops.html" class="btn btn-outline">See Workshops</a>
+      </div>
     </div>
   </div>
 </section>

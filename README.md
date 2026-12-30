@@ -5,14 +5,15 @@ A static, no-build website for Numerifi — AI-Powered Investing for Students.
 ## Files
 
 - `index.html` — Home
-- `courses.html` — Courses (quiz + course cards)
-- `workshops.html` — Workshops (flagship section, booking form)
+- `courses.html` — Courses (course + assessment cards)
+- `course-module-1.html` to `course-module-6.html` — the six course modules
+- `workshops.html` — Workshops (flagship section, booking link)
 - `forum.html` — Discussion Forum (announcements + FAQ)
-- `careers.html` — Career Paths (placeholder)
-- `donate.html` — Donate
-- `about.html` — About (mission + sponsor placeholder)
+- `careers.html` — Career Paths
+- `support.html` — Support Numerifi
+- `about.html` — About
 - `styles.css` — shared stylesheet
-- `script.js` — shared nav/dropdown/FAQ/form behavior
+- `script.js` — shared nav/dropdown/FAQ/course behavior
 
 No build tools, no dependencies — just plain HTML/CSS/JS. You can open `index.html` directly in a browser to preview it locally.
 
@@ -47,10 +48,12 @@ git push -u origin main
 
 All three are free for a static site like this, and all three support connecting a custom domain later (e.g. numerifi.com) under their project settings.
 
-## Things to connect before launch
+## Where student data goes
 
-- **Workshop booking form** (`workshops.html`) and **Forum question form** (`forum.html`) currently just show a placeholder confirmation. Connect them to a real backend — Google Forms embed, Netlify Forms (just add a `netlify` attribute to the `<form>` tag if hosting there), or Formspree.
-- **Quiz/course links** (`courses.html`) — replace the `#` placeholder links with your actual quiz and course URLs.
-- **Donate button** (`donate.html`) — link to your real fundraising platform.
-- **Sponsor placeholders** (`index.html`, `about.html`) — swap in your financial partner's logo and endorsement once confirmed.
-- **Social links** (footer, every page) — replace the `#` placeholders with real Instagram/TikTok/LinkedIn URLs.
+The site has no backend. Three Google Forms collect everything:
+
+- **Workshop bookings**: linked from `workshops.html`
+- **Forum questions**: linked from `forum.html`
+- **Course assessment** (25 questions, counts as course completion): linked from `courses.html` and the end of `course-module-6.html`
+
+Course progress (which modules are done, quiz scores) is saved only in the student's own browser.
